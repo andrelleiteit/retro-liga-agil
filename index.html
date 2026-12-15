@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Retrospectiva Liga Ágil Scrum - Edição Super-Heróis</title>
+
+<!-- Tailwind CSS -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Bangers (HQ) & Plus Jakarta Sans (Legibilidade moderna) -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome para ícones heroicos -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+<script>
+
+tailwind.config = {
+
+theme: {
+
+extend: {
+
+fontFamily: {
+
+comic: ['"Bangers"', 'cursive', 'sans-serif'],
+
+sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+
+},
+
+colors: {
+
+heroBlue: '#1D4ED8',
+
+heroRed: '#DC2626',
+
+heroYellow: '#FACC15',
+
+heroPurple: '#7E22CE',
+
+heroDark: '#0F172A',
+
+comicPaper: '#FEFCE8',
+
+},
+
+boxShadow: {
+
+comic: '5px 5px 0px 0px #0F172A',
+
+comicSm: '3px 3px 0px 0px #0F172A',
+
+comicLg: '8px 8px 0px 0px #0F172A',
+
+}
+
+}
+
+}
+
+}
+
+</script>
+
+
+
+<style>
+
+/* Fundo estilo página de HQ com padrão halftone sutil */
+
+body {
+
+background-color: #f4f1ea;
+
+background-image:
+
+radial-gradient(#cbd5e1 1.5px, transparent 1.5px),
+
+radial-gradient(#e2e8f0 1.5px, #f4f1ea 1.5px);
+
+background-size: 24px 24px;
+
+background-position: 0 0, 12px 12px;
+
+color: #0F172A;
+
+}
+
+
+
+/* Padrão de pontilhado (Halftone) para cabeçalhos e destaques */
+
+.halftone-bg {
+
+background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.5px, transparent 0);
+
+background-size: 10px 10px;
+
+}
+
+
+
+.halftone-light {
+
+background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 0);
+
+background-size: 10px 10px;
+
+}
+
+
+
+/* Tipografia de título HQ com contorno */
+
+.comic-title {
+
+letter-spacing: 0.04em;
+
+text-shadow: 3px 3px 0px #0F172A;
+
+}
+
+
+
+.comic-title-sm {
+
+letter-spacing: 0.03em;
+
+text-shadow: 2px 2px 0px #0F172A;
+
+}
+
+
+
+/* Botão estilo HQ interativo */
+
+.btn-comic {
+
+border: 3px solid #0F172A;
+
+box-shadow: 4px 4px 0px 0px #0F172A;
+
+transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+
+}
+
+.btn-comic:hover {
+
+transform: translate(-1px, -1px);
+
+box-shadow: 5px 5px 0px 0px #0F172A;
+
+}
+
+.btn-comic:active {
+
+transform: translate(3px, 3px);
+
+box-shadow: 1px 1px 0px 0px #0F172A;
+
+}
+
+
+
+/* Estilo dos Cards / Post-its Heroicos */
+
+.hero-card {
+
+border: 3px solid #0F172A;
+
+box-shadow: 4px 4px 0px 0px #0F172A;
+
+transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+
+}
+
+.hero-card:hover {
+
+transform: translateY(-2px);
+
+box-shadow: 6px 6px 0px 0px #0F172A;
+
+}
+
+.hero-card.dragging {
+
+opacity: 0.55;
+
+transform: rotate(2deg) scale(0.98);
+
+}
+
+
+
+/* Zona de drop ativa */
+
+.column-dropzone.drag-over {
+
+background-color: rgba(250, 204, 21, 0.28);
+
+outline: 3px dashed #0F172A;
+
+outline-offset: -6px;
+
+}
+
+
+
+/* Efeito de Modo Secreto (Visão Raio-X / Censurado antes de revelar) */
+
+.secret-blur {
+
+filter: blur(7px);
+
+user-select: none;
+
+pointer-events: none;
+
+transition: filter 0.25s ease;
+
+}
+
+
+
+/* Animação de Power-up (voto) */
+
+@keyframes popPower {
+
+0% { transform: scale(1); }
+
+40% { transform: scale(1.35) rotate(-6deg); }
+
+70% { transform: scale(0.95) rotate(4deg); }
+
+100% { transform: scale(1) rotate(0); }
+
+}
+
+.animate-power {
+
+animation: popPower 0.35s ease-out;
+
+}
+
+
+
+/* Scrollbar customizada */
+
+::-webkit-scrollbar {
+
+width: 8px;
+
+height: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+background: #e2e8f0;
+
+border-radius: 999px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+background: #0F172A;
+
+border-radius: 999px;
+
+}
+
+</style>
+
+</head>
+
+<body class="min-h-screen flex flex-col font-sans selection:bg-yellow-300 selection:text-slate-900">
+
+
+
+<!-- CABEÇALHO ÉPICO DE HQ -->
+
+<header class="bg-blue-700 halftone-light border-b-4 border-slate-900 text-white sticky top-0 z-30 shadow-md">
+
+<div class="max-w-[1600px] mx-auto px-4 py-3 md:py-4">
+
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+
+<!-- Identidade / Título da Edição -->
+
+<div class="flex items-start sm:items-center gap-3">
+
+<div class="bg-yellow-400 text-slate-900 border-3 border-slate-900 shadow-comicSm rounded-xl p-2.5 sm:p-3 flex-shrink-0 transform -rotate-3">
+
+<i class="fa-solid fa-bolt-lightning text-2xl sm:text-3xl text-red-600"></i>
+
+</div>
+
+<div>
+
+<div class="flex flex-wrap items-center gap-2 mb-0.5">
+
+<span class="bg-red-600 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-slate-900 shadow-comicSm">
+
+Edição Especial #2026 → 2027
+
+</span>
+
+<span class="bg-yellow-300 text-slate-900 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-slate-900">
+
+<i class="fa-solid fa-shield-halved mr-1"></i>Esquadrão Scrum
+
+</span>
+
+</div>
+
+<h1 class="font-comic text-3xl sm:text-4xl md:text-5xl text-yellow-300 comic-title leading-none mt-1">
+
+LIGA ÁGIL: RETROSPECTIVA ÉPICA
+
+</h1>
+
+</div>
+
+</div>
+
+
+
+<!-- Barra de Ferramentas dos Super-Heróis -->
+
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+
+
+<!-- Timer da Sprint / Retro -->
+
+<div class="bg-slate-900 text-white border-2 border-yellow-400 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-comicSm">
+
+<i class="fa-solid fa-stopwatch text-yellow-400 text-base"></i>
+
+<span id="timer-display" class="font-mono font-extrabold text-lg sm:text-xl tracking-wider text-yellow-300 min-w-[62px] text-center">
+
+10:00
+
+</span>
+
+<div class="flex items-center gap-1 border-l border-slate-700 pl-2">
+
+<button id="timer-toggle" onclick="toggleTimer()" title="Iniciar / Pausar Timer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold w-7 h-7 rounded-lg flex items-center justify-center transition">
+
+<i id="timer-icon" class="fa-solid fa-play text-xs"></i>
+
+</button>
+
+<button onclick="resetTimer(10)" title="Resetar para 10 min" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2 h-7 rounded-lg transition">
+
+10m
+
+</button>
+
+<button onclick="resetTimer(5)" title="Resetar para 5 min" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2 h-7 rounded-lg transition">
+
+5m
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Botão Modo Secreto (Ocultar/Revelar Cards) -->
+
+<button id="btn-secret-mode" onclick="toggleSecretMode()" class="btn-comic bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-2">
+
+<i id="secret-icon" class="fa-solid fa-eye"></i>
+
+<span id="secret-label">Modo Secreto: OFF</span>
+
+</button>
+
+
+
+<!-- Botão Plano de Ação (Scroll / Abrir) -->
+
+<button onclick="scrollToActionPlan()" class="btn-comic bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-2">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Missões (<span id="action-count-badge">0</span>)</span>
+
+</button>
+
+
+
+<!-- Botão Exportar Markdown -->
+
+<button onclick="openExportModal()" class="btn-comic bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-2">
+
+<i class="fa-solid fa-file-export"></i>
+
+<span>Exportar HQ</span>
+
+</button>
+
+
+
+<!-- Menu de Utilitários (Exemplos / Limpar) -->
+
+<div class="relative">
+
+<button onclick="toggleUtilsMenu()" class="btn-comic bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5" title="Opções do Quadro">
+
+<i class="fa-solid fa-sliders"></i>
+
+<span class="hidden sm:inline">Quadro</span>
+
+</button>
+
+<div id="utils-menu" class="hidden absolute right-0 mt-2 w-60 bg-white border-3 border-slate-900 shadow-comic rounded-xl overflow-hidden z-50 text-slate-900">
+
+<button onclick="loadDemoCards(); toggleUtilsMenu();" class="w-full text-left px-4 py-2.5 text-sm font-bold hover:bg-yellow-100 flex items-center gap-2 border-b-2 border-slate-200">
+
+<i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i>
+
+Restaurar Exemplos Ágeis
+
+</button>
+
+<button onclick="sortAllByVotes(); toggleUtilsMenu();" class="w-full text-left px-4 py-2.5 text-sm font-bold hover:bg-blue-50 flex items-center gap-2 border-b-2 border-slate-200">
+
+<i class="fa-solid fa-bolt text-amber-500"></i>
+
+Ordenar Todos por Votos
+
+</button>
+
+<button onclick="openClearConfirmModal(); toggleUtilsMenu();" class="w-full text-left px-4 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 flex items-center gap-2">
+
+<i class="fa-solid fa-trash-can"></i>
+
+Limpar Todo o Quadro
+
+</button>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- FAIXA NARRATIVA DE QUADRINHOS -->
+
+<div class="max-w-[1600px] w-full mx-auto px-4 pt-4">
+
+<div class="bg-amber-100 border-3 border-slate-900 shadow-comicSm rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+<p class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
+
+<span class="bg-slate-900 text-yellow-300 font-comic tracking-wider px-2 py-0.5 rounded text-sm">NARRADOR:</span>
+
+<span>"Após épicas Sprints em 2026, os heróis do time se reúnem na Sala de Guerra para celebrar conquistas, derrotar bugs de processo e traçar o destino de 2027!"</span>
+
+</p>
+
+<div class="flex items-center gap-3 text-xs font-extrabold text-slate-700 flex-shrink-0">
+
+<span><i class="fa-solid fa-layer-group text-blue-700 mr-1"></i>Total de Cards: <strong id="total-cards-count" class="text-slate-900">0</strong></span>
+
+<span><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Power-Ups: <strong id="total-votes-count" class="text-slate-900">0</strong></span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- QUADRO PRINCIPAL: 4 COLUNAS DE RETROSPECTIVA -->
+
+<main class="max-w-[1600px] w-full mx-auto px-4 py-5 flex-1">
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-start">
+
+
+
+<!-- COLUNA 1: 🚀 feat: (Orgulho) -->
+
+<section class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl overflow-hidden flex flex-col" data-col="feat">
+
+<!-- Cabeçalho da Coluna -->
+
+<div class="bg-emerald-500 halftone-bg border-b-4 border-slate-900 p-4">
+
+<div class="flex items-center justify-between gap-2 mb-1.5">
+
+<span class="bg-slate-900 text-yellow-300 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+
+⚡ Superpoderes & Conquistas
+
+</span>
+
+<div class="flex items-center gap-1.5">
+
+<button onclick="sortColumnByVotes('feat')" title="Ordenar por Power-Ups" class="bg-white/90 hover:bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">
+
+<i class="fa-solid fa-arrow-down-wide-short"></i>
+
+</button>
+
+<span id="count-feat" class="bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">0</span>
+
+</div>
+
+</div>
+
+<h2 class="font-comic text-2xl sm:text-3xl text-white comic-title-sm leading-tight">
+
+🚀 feat: (Orgulho)
+
+</h2>
+
+<p class="mt-1.5 bg-white/95 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 shadow-comicSm">
+
+"O que entregamos que deu muito orgulho?"
+
+</p>
+
+</div>
+
+
+
+<!-- Formulário Rápido de Adição -->
+
+<div class="p-3 bg-emerald-50 border-b-3 border-slate-900">
+
+<button onclick="toggleAddForm('feat')" id="btn-open-feat" class="btn-comic w-full bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-2">
+
+<i class="fa-solid fa-plus"></i> Adicionar Feito Heroico
+
+</button>
+
+<form id="form-feat" onsubmit="handleAddCard(event, 'feat')" class="hidden space-y-2.5 mt-1">
+
+<textarea id="input-text-feat" rows="3" required placeholder="Ex: Lançamos o novo checkout sem nenhum rollback na Black Friday!" class="w-full p-2.5 text-sm font-semibold bg-white border-2 border-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+
+<div class="flex flex-col sm:flex-row gap-2">
+
+<select id="input-role-feat" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 flex-1">
+
+<option value="🦸 Dev Hero">🦸 Dev Hero</option>
+
+<option value="🛡️ QA Defender">🛡️ QA Defender</option>
+
+<option value="🧭 Product Owner">🧭 Product Owner</option>
+
+<option value="⚡ Scrum Master">⚡ Scrum Master</option>
+
+<option value="🎨 UX Vision">🎨 UX Vision</option>
+
+<option value="🚀 Tech Lead">🚀 Tech Lead</option>
+
+<option value="🌟 Time Completo">🌟 Time Completo</option>
+
+</select>
+
+<input id="input-author-feat" type="text" placeholder="Seu codinome (opcional)" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-semibold flex-1" />
+
+</div>
+
+<div class="flex gap-2">
+
+<button type="submit" class="btn-comic flex-1 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs py-2 rounded-xl">
+
+<i class="fa-solid fa-paper-plane mr-1"></i> Lançar Card!
+
+</button>
+
+<button type="button" onclick="toggleAddForm('feat')" class="border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<!-- Lista de Cards (Dropzone) -->
+
+<div id="list-feat" class="column-dropzone p-3.5 space-y-3.5 min-h-[260px] flex-1 transition-colors" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'feat')">
+
+<!-- Cards inseridos via JS -->
+
+</div>
+
+</section>
+
+
+
+<!-- COLUNA 2: 🐛 fix: (Aprendizados) -->
+
+<section class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl overflow-hidden flex flex-col" data-col="fix">
+
+<div class="bg-rose-600 halftone-bg border-b-4 border-slate-900 p-4">
+
+<div class="flex items-center justify-between gap-2 mb-1.5">
+
+<span class="bg-slate-900 text-yellow-300 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+
+💥 Vilões & Armadilhas
+
+</span>
+
+<div class="flex items-center gap-1.5">
+
+<button onclick="sortColumnByVotes('fix')" title="Ordenar por Power-Ups" class="bg-white/90 hover:bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">
+
+<i class="fa-solid fa-arrow-down-wide-short"></i>
+
+</button>
+
+<span id="count-fix" class="bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">0</span>
+
+</div>
+
+</div>
+
+<h2 class="font-comic text-2xl sm:text-3xl text-white comic-title-sm leading-tight">
+
+🐛 fix: (Aprendizados)
+
+</h2>
+
+<p class="mt-1.5 bg-white/95 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 shadow-comicSm">
+
+"Qual bug de processo ou comunicação nos deu dor de cabeça?"
+
+</p>
+
+</div>
+
+
+
+<div class="p-3 bg-rose-50 border-b-3 border-slate-900">
+
+<button onclick="toggleAddForm('fix')" id="btn-open-fix" class="btn-comic w-full bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-2">
+
+<i class="fa-solid fa-plus"></i> Reportar Bug de Processo
+
+</button>
+
+<form id="form-fix" onsubmit="handleAddCard(event, 'fix')" class="hidden space-y-2.5 mt-1">
+
+<textarea id="input-text-fix" rows="3" required placeholder="Ex: Escopo mudando no meio da Sprint sem alinhamento com QA..." class="w-full p-2.5 text-sm font-semibold bg-white border-2 border-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-600"></textarea>
+
+<div class="flex flex-col sm:flex-row gap-2">
+
+<select id="input-role-fix" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 flex-1">
+
+<option value="🦸 Dev Hero">🦸 Dev Hero</option>
+
+<option value="🛡️ QA Defender">🛡️ QA Defender</option>
+
+<option value="🧭 Product Owner">🧭 Product Owner</option>
+
+<option value="⚡ Scrum Master">⚡ Scrum Master</option>
+
+<option value="🎨 UX Vision">🎨 UX Vision</option>
+
+<option value="🚀 Tech Lead">🚀 Tech Lead</option>
+
+<option value="🌟 Time Completo">🌟 Time Completo</option>
+
+</select>
+
+<input id="input-author-fix" type="text" placeholder="Seu codinome (opcional)" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-semibold flex-1" />
+
+</div>
+
+<div class="flex gap-2">
+
+<button type="submit" class="btn-comic flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs py-2 rounded-xl">
+
+<i class="fa-solid fa-paper-plane mr-1"></i> Lançar Card!
+
+</button>
+
+<button type="button" onclick="toggleAddForm('fix')" class="border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<div id="list-fix" class="column-dropzone p-3.5 space-y-3.5 min-h-[260px] flex-1 transition-colors" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'fix')">
+
+<!-- Cards inseridos via JS -->
+
+</div>
+
+</section>
+
+
+
+<!-- COLUNA 3: 🗑️ deprecated: (Deixar para trás) -->
+
+<section class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl overflow-hidden flex flex-col" data-col="deprecated">
+
+<div class="bg-amber-500 halftone-bg border-b-4 border-slate-900 p-4">
+
+<div class="flex items-center justify-between gap-2 mb-1.5">
+
+<span class="bg-slate-900 text-yellow-300 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+
+☢️ Kriptonita Banida
+
+</span>
+
+<div class="flex items-center gap-1.5">
+
+<button onclick="sortColumnByVotes('deprecated')" title="Ordenar por Power-Ups" class="bg-white/90 hover:bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">
+
+<i class="fa-solid fa-arrow-down-wide-short"></i>
+
+</button>
+
+<span id="count-deprecated" class="bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">0</span>
+
+</div>
+
+</div>
+
+<h2 class="font-comic text-2xl sm:text-3xl text-white comic-title-sm leading-tight">
+
+🗑️ deprecated: (Deixar para trás)
+
+</h2>
+
+<p class="mt-1.5 bg-white/95 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 shadow-comicSm">
+
+"O que vamos 'depreciar' e não fazer mais em 2027?"
+
+</p>
+
+</div>
+
+
+
+<div class="p-3 bg-amber-50 border-b-3 border-slate-900">
+
+<button onclick="toggleAddForm('deprecated')" id="btn-open-deprecated" class="btn-comic w-full bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-2">
+
+<i class="fa-solid fa-plus"></i> Banir para Zona Fantasma
+
+</button>
+
+<form id="form-deprecated" onsubmit="handleAddCard(event, 'deprecated')" class="hidden space-y-2.5 mt-1">
+
+<textarea id="input-text-deprecated" rows="3" required placeholder="Ex: Reuniões sem pauta definida e deploys na sexta-feira às 17h30!" class="w-full p-2.5 text-sm font-semibold bg-white border-2 border-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-600"></textarea>
+
+<div class="flex flex-col sm:flex-row gap-2">
+
+<select id="input-role-deprecated" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 flex-1">
+
+<option value="🦸 Dev Hero">🦸 Dev Hero</option>
+
+<option value="🛡️ QA Defender">🛡️ QA Defender</option>
+
+<option value="🧭 Product Owner">🧭 Product Owner</option>
+
+<option value="⚡ Scrum Master">⚡ Scrum Master</option>
+
+<option value="🎨 UX Vision">🎨 UX Vision</option>
+
+<option value="🚀 Tech Lead">🚀 Tech Lead</option>
+
+<option value="🌟 Time Completo">🌟 Time Completo</option>
+
+</select>
+
+<input id="input-author-deprecated" type="text" placeholder="Seu codinome (opcional)" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-semibold flex-1" />
+
+</div>
+
+<div class="flex gap-2">
+
+<button type="submit" class="btn-comic flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-xs py-2 rounded-xl">
+
+<i class="fa-solid fa-paper-plane mr-1"></i> Lançar Card!
+
+</button>
+
+<button type="button" onclick="toggleAddForm('deprecated')" class="border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<div id="list-deprecated" class="column-dropzone p-3.5 space-y-3.5 min-h-[260px] flex-1 transition-colors" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'deprecated')">
+
+<!-- Cards inseridos via JS -->
+
+</div>
+
+</section>
+
+
+
+<!-- COLUNA 4: 🔮 roadmap: (Próximo Ano) -->
+
+<section class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl overflow-hidden flex flex-col" data-col="roadmap">
+
+<div class="bg-purple-700 halftone-bg border-b-4 border-slate-900 p-4">
+
+<div class="flex items-center justify-between gap-2 mb-1.5">
+
+<span class="bg-slate-900 text-yellow-300 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+
+🌌 Próxima Missão 2027
+
+</span>
+
+<div class="flex items-center gap-1.5">
+
+<button onclick="sortColumnByVotes('roadmap')" title="Ordenar por Power-Ups" class="bg-white/90 hover:bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">
+
+<i class="fa-solid fa-arrow-down-wide-short"></i>
+
+</button>
+
+<span id="count-roadmap" class="bg-white text-slate-900 border-2 border-slate-900 rounded-lg px-2 py-0.5 text-xs font-extrabold shadow-comicSm">0</span>
+
+</div>
+
+</div>
+
+<h2 class="font-comic text-2xl sm:text-3xl text-white comic-title-sm leading-tight">
+
+🔮 roadmap: (Próximo Ano)
+
+</h2>
+
+<p class="mt-1.5 bg-white/95 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 shadow-comicSm">
+
+"Qual é a nossa maior ambição como time?"
+
+</p>
+
+</div>
+
+
+
+<div class="p-3 bg-purple-50 border-b-3 border-slate-900">
+
+<button onclick="toggleAddForm('roadmap')" id="btn-open-roadmap" class="btn-comic w-full bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-2">
+
+<i class="fa-solid fa-plus"></i> Traçar Ambição 2027
+
+</button>
+
+<form id="form-roadmap" onsubmit="handleAddCard(event, 'roadmap')" class="hidden space-y-2.5 mt-1">
+
+<textarea id="input-text-roadmap" rows="3" required placeholder="Ex: Ter 90% de cobertura de testes automatizados e deploy contínuo diário!" class="w-full p-2.5 text-sm font-semibold bg-white border-2 border-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+
+<div class="flex flex-col sm:flex-row gap-2">
+
+<select id="input-role-roadmap" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 flex-1">
+
+<option value="🦸 Dev Hero">🦸 Dev Hero</option>
+
+<option value="🛡️ QA Defender">🛡️ QA Defender</option>
+
+<option value="🧭 Product Owner">🧭 Product Owner</option>
+
+<option value="⚡ Scrum Master">⚡ Scrum Master</option>
+
+<option value="🎨 UX Vision">🎨 UX Vision</option>
+
+<option value="🚀 Tech Lead">🚀 Tech Lead</option>
+
+<option value="🌟 Time Completo">🌟 Time Completo</option>
+
+</select>
+
+<input id="input-author-roadmap" type="text" placeholder="Seu codinome (opcional)" class="bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-semibold flex-1" />
+
+</div>
+
+<div class="flex gap-2">
+
+<button type="submit" class="btn-comic flex-1 bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs py-2 rounded-xl">
+
+<i class="fa-solid fa-paper-plane mr-1"></i> Lançar Card!
+
+</button>
+
+<button type="button" onclick="toggleAddForm('roadmap')" class="border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<div id="list-roadmap" class="column-dropzone p-3.5 space-y-3.5 min-h-[260px] flex-1 transition-colors" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'roadmap')">
+
+<!-- Cards inseridos via JS -->
+
+</div>
+
+</section>
+
+
+
+</div>
+
+
+
+<!-- SEÇÃO INFERIOR: PLANO DE AÇÃO DOS HERÓIS (NEXT SPRINT MISSIONS) -->
+
+<section id="action-plan-section" class="mt-8 bg-slate-900 text-white border-4 border-slate-900 shadow-comicLg rounded-2xl overflow-hidden">
+
+<div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 halftone-light p-4 sm:p-5 border-b-4 border-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+<div class="flex items-center gap-3">
+
+<div class="bg-yellow-400 text-slate-900 border-3 border-slate-900 rounded-xl p-2.5 shadow-comicSm">
+
+<i class="fa-solid fa-khanda text-xl sm:text-2xl"></i>
+
+</div>
+
+<div>
+
+<h2 class="font-comic text-2xl sm:text-3xl text-yellow-300 comic-title-sm tracking-wide">
+
+PLANO DE AÇÃO DOS HERÓIS (MISSÕES 2027)
+
+</h2>
+
+<p class="text-xs sm:text-sm text-blue-100 font-semibold">
+
+Converta aprendizados, itens depreciados ou metas em compromissos concretos para as próximas Sprints!
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="p-4 sm:p-5 bg-slate-800/90">
+
+<!-- Formulário de Nova Missão -->
+
+<form onsubmit="handleAddActionItem(event)" class="flex flex-col md:flex-row gap-3 mb-5">
+
+<input id="action-text-input" type="text" required placeholder="Descreva a ação prática (ex: Criar checklist de Definition of Ready antes da Planning)..." class="flex-1 bg-white text-slate-900 border-3 border-slate-900 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+
+<input id="action-owner-input" type="text" placeholder="Herói Responsável (ex: @Gabriela / Squad)" class="md:w-64 bg-white text-slate-900 border-3 border-slate-900 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+
+<button type="submit" class="btn-comic bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold text-sm px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 whitespace-nowrap">
+
+<i class="fa-solid fa-plus-circle"></i> Criar Missão
+
+</button>
+
+</form>
+
+
+
+<!-- Lista de Missões -->
+
+<div id="action-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+<!-- Itens renderizados via JS -->
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- RODAPÉ -->
+
+<footer class="max-w-[1600px] w-full mx-auto px-4 py-4 text-center text-xs font-bold text-slate-600">
+
+<p>⚡ Liga Ágil Scrum • Retrospectiva Interativa • Salvo automaticamente no navegador</p>
+
+</footer>
+
+
+
+<!-- MODAL: EDITAR CARD -->
+
+<div id="edit-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+
+<div class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl max-w-lg w-full overflow-hidden">
+
+<div class="bg-blue-700 text-white border-b-4 border-slate-900 px-5 py-3 flex items-center justify-between">
+
+<h3 class="font-comic text-2xl text-yellow-300 comic-title-sm">✏️ Editar Card Heroico</h3>
+
+<button onclick="closeEditModal()" class="text-white hover:text-yellow-300 text-xl font-bold">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<form onsubmit="saveEditedCard(event)" class="p-5 space-y-4">
+
+<input type="hidden" id="edit-card-id" />
+
+<div>
+
+<label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Mensagem do Card</label>
+
+<textarea id="edit-card-text" rows="4" required class="w-full p-3 text-sm font-semibold border-3 border-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+<div>
+
+<label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Classe do Herói</label>
+
+<select id="edit-card-role" class="w-full p-2.5 text-xs font-bold border-3 border-slate-900 rounded-xl bg-white">
+
+<option value="🦸 Dev Hero">🦸 Dev Hero</option>
+
+<option value="🛡️ QA Defender">🛡️ QA Defender</option>
+
+<option value="🧭 Product Owner">🧭 Product Owner</option>
+
+<option value="⚡ Scrum Master">⚡ Scrum Master</option>
+
+<option value="🎨 UX Vision">🎨 UX Vision</option>
+
+<option value="🚀 Tech Lead">🚀 Tech Lead</option>
+
+<option value="🌟 Time Completo">🌟 Time Completo</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Codinome / Autor</label>
+
+<input id="edit-card-author" type="text" class="w-full p-2.5 text-xs font-bold border-3 border-slate-900 rounded-xl" />
+
+</div>
+
+</div>
+
+<div class="flex justify-end gap-2 pt-2">
+
+<button type="button" onclick="closeEditModal()" class="border-2 border-slate-900 bg-slate-100 hover:bg-slate-200 font-bold text-sm px-4 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+<button type="submit" class="btn-comic bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold text-sm px-5 py-2 rounded-xl">
+
+Salvar Alterações
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- MODAL: EXPORTAR RESUMO MARKDOWN -->
+
+<div id="export-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+
+<div class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+
+<div class="bg-emerald-500 text-white border-b-4 border-slate-900 px-5 py-3 flex items-center justify-between">
+
+<h3 class="font-comic text-2xl text-white comic-title-sm">📜 Crônica da Retrospectiva (Exportar)</h3>
+
+<button onclick="closeExportModal()" class="text-white hover:text-slate-900 text-xl font-bold">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<div class="p-5 flex-1 overflow-y-auto space-y-3">
+
+<p class="text-xs sm:text-sm font-bold text-slate-700">
+
+Copie o relatório abaixo para colar no Confluence, Notion, Slack, Teams ou Jira:
+
+</p>
+
+<textarea id="export-textarea" rows="12" readonly class="w-full p-3.5 font-mono text-xs bg-slate-900 text-emerald-300 border-3 border-slate-900 rounded-xl focus:outline-none"></textarea>
+
+</div>
+
+<div class="p-4 bg-slate-100 border-t-3 border-slate-900 flex flex-wrap justify-between items-center gap-2">
+
+<span id="copy-feedback" class="text-xs font-extrabold text-emerald-700 opacity-0 transition-opacity">
+
+<i class="fa-solid fa-check-circle mr-1"></i>Copiado para a área de transferência!
+
+</span>
+
+<div class="flex gap-2 ml-auto">
+
+<button onclick="closeExportModal()" class="border-2 border-slate-900 bg-white hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+
+Fechar
+
+</button>
+
+<button onclick="copyExportText()" class="btn-comic bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-2">
+
+<i class="fa-solid fa-copy"></i> Copiar Resumo
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- MODAL: CONFIRMAR LIMPEZA DO QUADRO (Sem usar confirm() nativo) -->
+
+<div id="clear-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+
+<div class="bg-white border-4 border-slate-900 shadow-comicLg rounded-2xl max-w-md w-full overflow-hidden">
+
+<div class="bg-red-600 text-white border-b-4 border-slate-900 px-5 py-3 flex items-center justify-between">
+
+<h3 class="font-comic text-2xl text-yellow-300 comic-title-sm">⚠️ Alerta da Sala de Guerra!</h3>
+
+<button onclick="closeClearConfirmModal()" class="text-white hover:text-yellow-300 text-xl font-bold">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<div class="p-5 space-y-4">
+
+<p class="text-sm font-bold text-slate-800">
+
+Deseja realmente limpar todos os cards e missões do quadro para começar uma retrospectiva em branco?
+
+</p>
+
+<div class="flex justify-end gap-2">
+
+<button onclick="closeClearConfirmModal()" class="border-2 border-slate-900 bg-slate-100 hover:bg-slate-200 font-bold text-sm px-4 py-2 rounded-xl">
+
+Cancelar
+
+</button>
+
+<button onclick="clearAllBoard()" class="btn-comic bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm px-4 py-2 rounded-xl">
+
+Sim, Limpar Tudo
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- TOAST DE NOTIFICAÇÃO FLUTUANTE -->
+
+<div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+
+<div class="bg-slate-900 text-yellow-300 border-3 border-yellow-400 shadow-comic rounded-xl px-4 py-2.5 font-extrabold text-xs sm:text-sm flex items-center gap-2">
+
+<i class="fa-solid fa-bolt text-yellow-400"></i>
+
+<span id="toast-message">Ação realizada!</span>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+// =========================================================================
+
+// ESTADO DA APLICAÇÃO & CONFIGURAÇÕES DAS COLUNAS
+
+// =========================================================================
+
+const STORAGE_KEY_CARDS = 'liga_agil_retro_cards_v1';
+
+const STORAGE_KEY_ACTIONS = 'liga_agil_retro_actions_v1';
+
+
+
+const COLUMNS_META = {
+
+feat: {
+
+title: '🚀 feat: (Orgulho)',
+
+question: 'O que entregamos que deu muito orgulho?',
+
+cardBg: 'bg-emerald-50',
+
+badgeBg: 'bg-emerald-200 text-emerald-950',
+
+accentBorder: 'border-l-8 border-l-emerald-500'
+
+},
+
+fix: {
+
+title: '🐛 fix: (Aprendizados)',
+
+question: 'Qual bug de processo ou comunicação nos deu dor de cabeça?',
+
+cardBg: 'bg-rose-50',
+
+badgeBg: 'bg-rose-200 text-rose-950',
+
+accentBorder: 'border-l-8 border-l-rose-600'
+
+},
+
+deprecated: {
+
+title: '🗑️ deprecated: (Deixar para trás)',
+
+question: 'O que vamos "depreciar" e não fazer mais em 2027?',
+
+cardBg: 'bg-amber-50',
+
+badgeBg: 'bg-amber-200 text-amber-950',
+
+accentBorder: 'border-l-8 border-l-amber-500'
+
+},
+
+roadmap: {
+
+title: '🔮 roadmap: (Próximo Ano)',
+
+question: 'Qual é a nossa maior ambição como time?',
+
+cardBg: 'bg-purple-50',
+
+badgeBg: 'bg-purple-200 text-purple-950',
+
+accentBorder: 'border-l-8 border-l-purple-700'
+
+}
+
+};
+
+
+
+const COLUMN_ORDER = ['feat', 'fix', 'deprecated', 'roadmap'];
+
+
+
+let cards = [];
+
+let actionItems = [];
+
+let secretMode = false;
+
+let draggedCardId = null;
+
+
+
+// Timer state
+
+let timerSeconds = 600; // 10 minutos padrão
+
+let timerInterval = null;
+
+let isTimerRunning = false;
+
+
+
+// =========================================================================
+
+// DADOS INICIAIS DE EXEMPLO (TEMÁTICA SUPER-HERÓIS ÁGEIS)
+
+// =========================================================================
+
+const DEMO_CARDS = [
+
+{
+
+id: 'demo-1',
+
+col: 'feat',
+
+text: 'Entregamos a nova arquitetura em tempo recorde sem derrubar a produção — digno dos Vingadores do Deploy!',
+
+role: '🦸 Dev Hero',
+
+author: 'Squad Alpha',
+
+votes: 5
+
+},
+
+{
+
+id: 'demo-2',
+
+col: 'feat',
+
+text: 'Sinergia incrível entre UX, Dev e QA durante os refinamentos: zero retrabalho nas últimas 3 Sprints!',
+
+role: '🛡️ QA Defender',
+
+author: 'Gabriela',
+
+votes: 4
+
+},
+
+{
+
+id: 'demo-3',
+
+col: 'fix',
+
+text: 'Dependências externas descobertas no meio da Sprint atrasaram nossa entrega como uma armadilha do Coringa.',
+
+role: '🧭 Product Owner',
+
+author: 'Capitão Backlog',
+
+votes: 4
+
+},
+
+{
+
+id: 'demo-4',
+
+col: 'fix',
+
+text: 'Pull Requests gigantes acumularam no final da Sprint; precisamos revisar em lotes menores diariamente.',
+
+role: '🚀 Tech Lead',
+
+author: 'Homem de Código',
+
+votes: 3
+
+},
+
+{
+
+id: 'demo-5',
+
+col: 'deprecated',
+
+text: 'Depreciar reuniões de status de 1 hora que poderiam ser uma mensagem assíncrona objetiva no canal do time!',
+
+role: '⚡ Scrum Master',
+
+author: 'Guardião do Tempo',
+
+votes: 6
+
+},
+
+{
+
+id: 'demo-6',
+
+col: 'deprecated',
+
+text: 'Chega de subir hotfix na sexta-feira às 17h45 sem suíte de regressão automatizada!',
+
+role: '🛡️ QA Defender',
+
+author: 'Escudo Ágil',
+
+votes: 5
+
+},
+
+{
+
+id: 'demo-7',
+
+col: 'roadmap',
+
+text: 'Alcançar 85% de cobertura de testes E2E automatizados e reduzir o Lead Time pela metade em 2027!',
+
+role: '🌟 Time Completo',
+
+author: 'Liga Ágil',
+
+votes: 7
+
+},
+
+{
+
+id: 'demo-8',
+
+col: 'roadmap',
+
+text: 'Ter métricas de produto em tempo real visíveis para todo o squad tomar decisões orientadas a dados.',
+
+role: '🎨 UX Vision',
+
+author: 'Oráculo UX',
+
+votes: 4
+
+}
+
+];
+
+
+
+const DEMO_ACTIONS = [
+
+{
+
+id: 'act-1',
+
+text: 'Instituir regra de limite de tamanho de PR e janela diária de Code Review às 14h',
+
+owner: 'Tech Lead & Devs',
+
+done: false
+
+},
+
+{
+
+id: 'act-2',
+
+text: 'Mapear dependências externas 1 Sprint antes no Refinamento Técnico',
+
+owner: 'PO & Scrum Master',
+
+done: false
+
+}
+
+];
+
+
+
+// =========================================================================
+
+// INICIALIZAÇÃO E PERSISTÊNCIA
+
+// =========================================================================
+
+function init() {
+
+try {
+
+const savedCards = localStorage.getItem(STORAGE_KEY_CARDS);
+
+const savedActions = localStorage.getItem(STORAGE_KEY_ACTIONS);
+
+
+
+if (savedCards !== null) {
+
+cards = JSON.parse(savedCards);
+
+} else {
+
+cards = [...DEMO_CARDS];
+
+saveState();
+
+}
+
+
+
+if (savedActions !== null) {
+
+actionItems = JSON.parse(savedActions);
+
+} else {
+
+actionItems = [...DEMO_ACTIONS];
+
+saveState();
+
+}
+
+} catch (e) {
+
+console.error('Erro ao carregar dados do localStorage:', e);
+
+cards = [...DEMO_CARDS];
+
+actionItems = [...DEMO_ACTIONS];
+
+}
+
+
+
+renderBoard();
+
+renderActionItems();
+
+updateTimerDisplay();
+
+}
+
+
+
+function saveState() {
+
+try {
+
+localStorage.setItem(STORAGE_KEY_CARDS, JSON.stringify(cards));
+
+localStorage.setItem(STORAGE_KEY_ACTIONS, JSON.stringify(actionItems));
+
+} catch (e) {
+
+console.error('Erro ao salvar no localStorage:', e);
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// RENDERIZAÇÃO DO QUADRO E CARDS
+
+// =========================================================================
+
+function renderBoard() {
+
+let totalCards = 0;
+
+let totalVotes = 0;
+
+
+
+COLUMN_ORDER.forEach(colKey => {
+
+const listEl = document.getElementById(`list-${colKey}`);
+
+const countEl = document.getElementById(`count-${colKey}`);
+
+const colCards = cards.filter(c => c.col === colKey);
+
+
+
+totalCards += colCards.length;
+
+colCards.forEach(c => totalVotes += (c.votes || 0));
+
+
+
+countEl.textContent = colCards.length;
+
+
+
+if (colCards.length === 0) {
+
+listEl.innerHTML = `
+
+<div class="border-2 border-dashed border-slate-400 rounded-xl p-6 text-center text-slate-500 select-none">
+
+<i class="fa-solid fa-mask text-2xl mb-1.5 opacity-60"></i>
+
+<p class="text-xs font-bold">Nenhum card nesta missão ainda.<br/>Adicione acima ou arraste para cá!</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+listEl.innerHTML = colCards.map((card, index) => createCardHTML(card, index)).join('');
+
+});
+
+
+
+document.getElementById('total-cards-count').textContent = totalCards;
+
+document.getElementById('total-votes-count').textContent = totalVotes;
+
+}
+
+
+
+function escapeHTML(str) {
+
+if (!str) return '';
+
+return str
+
+.replace(/&/g, '&amp;')
+
+.replace(/</g, '&lt;')
+
+.replace(/>/g, '&gt;')
+
+.replace(/"/g, '&quot;')
+
+.replace(/'/g, '&#039;');
+
+}
+
+
+
+function createCardHTML(card) {
+
+const meta = COLUMNS_META[card.col];
+
+const colIndex = COLUMN_ORDER.indexOf(card.col);
+
+const prevCol = colIndex > 0 ? COLUMN_ORDER[colIndex - 1] : null;
+
+const nextCol = colIndex < COLUMN_ORDER.length - 1 ? COLUMN_ORDER[colIndex + 1] : null;
+
+const blurClass = secretMode ? 'secret-blur' : '';
+
+
+
+return `
+
+<article
+
+id="card-${card.id}"
+
+draggable="true"
+
+ondragstart="handleDragStart(event, '${card.id}')"
+
+ondragend="handleDragEnd(event)"
+
+class="hero-card ${meta.cardBg} ${meta.accentBorder} rounded-xl p-3.5 cursor-grab active:cursor-grabbing relative group"
+
+>
+
+<!-- Topo do Card: Badge de Herói + Ações Rápidas -->
+
+<div class="flex items-center justify-between gap-2 mb-2">
+
+<div class="flex flex-wrap items-center gap-1.5">
+
+<span class="${meta.badgeBg} border border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-md">
+
+${escapeHTML(card.role || '🦸 Herói Ágil')}
+
+</span>
+
+${card.author ? `<span class="text-[11px] font-bold text-slate-600">@${escapeHTML(card.author)}</span>` : ''}
+
+</div>
+
+
+
+<!-- Botões Editar / Excluir -->
+
+<div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+
+<button onclick="openEditModal('${card.id}')" title="Editar Card" class="w-6 h-6 rounded-md bg-white hover:bg-yellow-200 border border-slate-900 text-slate-800 flex items-center justify-center text-[11px]">
+
+<i class="fa-solid fa-pen"></i>
+
+</button>
+
+<button onclick="deleteCard('${card.id}')" title="Excluir Card" class="w-6 h-6 rounded-md bg-white hover:bg-red-100 border border-slate-900 text-red-600 flex items-center justify-center text-[11px]">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Conteúdo do Card (Afetado pelo Modo Secreto) -->
+
+<p class="text-sm font-bold text-slate-900 leading-snug whitespace-pre-wrap break-words mb-3 ${blurClass}">
+
+${escapeHTML(card.text)}
+
+</p>
+
+
+
+<!-- Rodapé do Card: Power-Up (Voto), Converter em Ação e Mover Coluna -->
+
+<div class="flex items-center justify-between gap-2 pt-2 border-t-2 border-slate-900/15">
+
+
+<!-- Botão Power-Up (+1 Voto) -->
+
+<button
+
+onclick="voteCard('${card.id}', this)"
+
+title="Dar Power-Up (+1 Voto)"
+
+class="bg-yellow-300 hover:bg-yellow-400 active:scale-95 text-slate-900 border-2 border-slate-900 shadow-comicSm rounded-lg px-2.5 py-1 text-xs font-extrabold flex items-center gap-1.5 transition"
+
+>
+
+<i class="fa-solid fa-bolt text-red-600"></i>
+
+<span>+1</span>
+
+<span class="bg-slate-900 text-yellow-300 px-1.5 py-0.2 rounded text-[11px] ml-0.5">${card.votes || 0}</span>
+
+</button>
+
+
+
+<div class="flex items-center gap-1">
+
+<!-- Botão Converter em Plano de Ação -->
+
+<button
+
+onclick="promoteToAction('${card.id}')"
+
+title="Transformar em Item do Plano de Ação"
+
+class="bg-purple-600 hover:bg-purple-500 text-white border-2 border-slate-900 rounded-lg px-2 py-1 text-[11px] font-extrabold flex items-center gap-1 transition"
+
+>
+
+<i class="fa-solid fa-khanda"></i>
+
+<span class="hidden sm:inline">Ação</span>
+
+</button>
+
+
+
+<!-- Setas para mover entre colunas no mobile/desktop -->
+
+${prevCol ? `
+
+<button onclick="moveCardToColumn('${card.id}', '${prevCol}')" title="Mover para coluna anterior" class="bg-white hover:bg-slate-200 text-slate-900 border-2 border-slate-900 rounded-lg w-7 h-7 flex items-center justify-center text-xs font-bold">
+
+<i class="fa-solid fa-chevron-left"></i>
+
+</button>
+
+` : ''}
+
+${nextCol ? `
+
+<button onclick="moveCardToColumn('${card.id}', '${nextCol}')" title="Mover para próxima coluna" class="bg-white hover:bg-slate-200 text-slate-900 border-2 border-slate-900 rounded-lg w-7 h-7 flex items-center justify-center text-xs font-bold">
+
+<i class="fa-solid fa-chevron-right"></i>
+
+</button>
+
+` : ''}
+
+</div>
+
+
+
+</div>
+
+</article>
+
+`;
+
+}
+
+
+
+// =========================================================================
+
+// INTERAÇÕES DOS CARDS (CRIAR, VOTAR, EDITAR, EXCLUIR, MOVER)
+
+// =========================================================================
+
+function toggleAddForm(colKey) {
+
+const btn = document.getElementById(`btn-open-${colKey}`);
+
+const form = document.getElementById(`form-${colKey}`);
+
+const textarea = document.getElementById(`input-text-${colKey}`);
+
+
+
+if (form.classList.contains('hidden')) {
+
+form.classList.remove('hidden');
+
+btn.classList.add('hidden');
+
+textarea.focus();
+
+} else {
+
+form.classList.add('hidden');
+
+btn.classList.remove('hidden');
+
+}
+
+}
+
+
+
+function handleAddCard(event, colKey) {
+
+event.preventDefault();
+
+const textInput = document.getElementById(`input-text-${colKey}`);
+
+const roleInput = document.getElementById(`input-role-${colKey}`);
+
+const authorInput = document.getElementById(`input-author-${colKey}`);
+
+
+
+const text = textInput.value.trim();
+
+if (!text) return;
+
+
+
+const newCard = {
+
+id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+
+col: colKey,
+
+text: text,
+
+role: roleInput.value,
+
+author: authorInput.value.trim(),
+
+votes: 1
+
+};
+
+
+
+cards.unshift(newCard);
+
+saveState();
+
+renderBoard();
+
+
+
+textInput.value = '';
+
+toggleAddForm(colKey);
+
+showToast('POW! Novo card adicionado ao quadro!');
+
+}
+
+
+
+function voteCard(cardId, btnEl) {
+
+const card = cards.find(c => c.id === cardId);
+
+if (!card) return;
+
+card.votes = (card.votes || 0) + 1;
+
+saveState();
+
+renderBoard();
+
+
+
+// Animação no botão recém-renderizado
+
+const newCardEl = document.getElementById(`card-${cardId}`);
+
+if (newCardEl) {
+
+const voteBtn = newCardEl.querySelector('button');
+
+if (voteBtn) {
+
+voteBtn.classList.add('animate-power');
+
+}
+
+}
+
+}
+
+
+
+function deleteCard(cardId) {
+
+cards = cards.filter(c => c.id !== cardId);
+
+saveState();
+
+renderBoard();
+
+showToast('Card enviado para outra dimensão!');
+
+}
+
+
+
+function moveCardToColumn(cardId, targetCol) {
+
+const card = cards.find(c => c.id === cardId);
+
+if (!card || card.col === targetCol) return;
+
+card.col = targetCol;
+
+saveState();
+
+renderBoard();
+
+showToast(`Card movido para ${COLUMNS_META[targetCol].title}`);
+
+}
+
+
+
+function sortColumnByVotes(colKey) {
+
+const colCards = cards.filter(c => c.col === colKey).sort((a, b) => (b.votes || 0) - (a.votes || 0));
+
+const otherCards = cards.filter(c => c.col !== colKey);
+
+cards = [...otherCards, ...colCards];
+
+saveState();
+
+renderBoard();
+
+showToast('Cards ordenados por Power-Ups ⚡!');
+
+}
+
+
+
+function sortAllByVotes() {
+
+cards.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+
+saveState();
+
+renderBoard();
+
+showToast('Todas as colunas ordenadas pelos mais votados!');
+
+}
+
+
+
+// =========================================================================
+
+// DRAG AND DROP ENTRE COLUNAS
+
+// =========================================================================
+
+function handleDragStart(event, cardId) {
+
+draggedCardId = cardId;
+
+event.dataTransfer.effectAllowed = 'move';
+
+event.dataTransfer.setData('text/plain', cardId);
+
+setTimeout(() => {
+
+const el = document.getElementById(`card-${cardId}`);
+
+if (el) el.classList.add('dragging');
+
+}, 0);
+
+}
+
+
+
+function handleDragEnd(event) {
+
+if (draggedCardId) {
+
+const el = document.getElementById(`card-${draggedCardId}`);
+
+if (el) el.classList.remove('dragging');
+
+}
+
+document.querySelectorAll('.column-dropzone').forEach(zone => zone.classList.remove('drag-over'));
+
+draggedCardId = null;
+
+}
+
+
+
+function handleDragOver(event) {
+
+event.preventDefault();
+
+event.dataTransfer.dropEffect = 'move';
+
+event.currentTarget.classList.add('drag-over');
+
+}
+
+
+
+function handleDragLeave(event) {
+
+event.currentTarget.classList.remove('drag-over');
+
+}
+
+
+
+function handleDrop(event, targetCol) {
+
+event.preventDefault();
+
+event.currentTarget.classList.remove('drag-over');
+
+const cardId = event.dataTransfer.getData('text/plain') || draggedCardId;
+
+if (cardId) {
+
+moveCardToColumn(cardId, targetCol);
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// EDIÇÃO DE CARD (MODAL)
+
+// =========================================================================
+
+function openEditModal(cardId) {
+
+const card = cards.find(c => c.id === cardId);
+
+if (!card) return;
+
+document.getElementById('edit-card-id').value = card.id;
+
+document.getElementById('edit-card-text').value = card.text;
+
+document.getElementById('edit-card-role').value = card.role || '🦸 Dev Hero';
+
+document.getElementById('edit-card-author').value = card.author || '';
+
+document.getElementById('edit-modal').classList.remove('hidden');
+
+}
+
+
+
+function closeEditModal() {
+
+document.getElementById('edit-modal').classList.add('hidden');
+
+}
+
+
+
+function saveEditedCard(event) {
+
+event.preventDefault();
+
+const id = document.getElementById('edit-card-id').value;
+
+const card = cards.find(c => c.id === id);
+
+if (!card) return;
+
+
+
+card.text = document.getElementById('edit-card-text').value.trim();
+
+card.role = document.getElementById('edit-card-role').value;
+
+card.author = document.getElementById('edit-card-author').value.trim();
+
+
+
+saveState();
+
+renderBoard();
+
+closeEditModal();
+
+showToast('Card atualizado com sucesso!');
+
+}
+
+
+
+// =========================================================================
+
+// PLANO DE AÇÃO DOS HERÓIS
+
+// =========================================================================
+
+function promoteToAction(cardId) {
+
+const card = cards.find(c => c.id === cardId);
+
+if (!card) return;
+
+
+
+const newAction = {
+
+id: 'act-' + Date.now(),
+
+text: `[${COLUMNS_META[card.col].title.split(':')[0]}] ${card.text}`,
+
+owner: card.author || card.role,
+
+done: false
+
+};
+
+
+
+actionItems.unshift(newAction);
+
+saveState();
+
+renderActionItems();
+
+showToast('Card convertido em Missão no Plano de Ação!');
+
+}
+
+
+
+function handleAddActionItem(event) {
+
+event.preventDefault();
+
+const textInput = document.getElementById('action-text-input');
+
+const ownerInput = document.getElementById('action-owner-input');
+
+
+
+const text = textInput.value.trim();
+
+if (!text) return;
+
+
+
+actionItems.unshift({
+
+id: 'act-' + Date.now(),
+
+text: text,
+
+owner: ownerInput.value.trim() || 'Esquadrão Scrum',
+
+done: false
+
+});
+
+
+
+textInput.value = '';
+
+ownerInput.value = '';
+
+saveState();
+
+renderActionItems();
+
+showToast('Nova Missão adicionada ao Plano de Ação!');
+
+}
+
+
+
+function toggleActionDone(actionId) {
+
+const item = actionItems.find(a => a.id === actionId);
+
+if (!item) return;
+
+item.done = !item.done;
+
+saveState();
+
+renderActionItems();
+
+}
+
+
+
+function deleteActionItem(actionId) {
+
+actionItems = actionItems.filter(a => a.id !== actionId);
+
+saveState();
+
+renderActionItems();
+
+}
+
+
+
+function renderActionItems() {
+
+const listEl = document.getElementById('action-list');
+
+const badgeEl = document.getElementById('action-count-badge');
+
+badgeEl.textContent = actionItems.length;
+
+
+
+if (actionItems.length === 0) {
+
+listEl.innerHTML = `
+
+<div class="col-span-full border-2 border-dashed border-slate-600 rounded-xl p-6 text-center text-slate-400">
+
+<p class="text-sm font-bold">Nenhuma missão definida ainda. Clique em <span class="text-purple-300">"Ação"</span> em qualquer card acima ou crie uma missão manualmente!</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+listEl.innerHTML = actionItems.map(item => `
+
+<div class="bg-white text-slate-900 border-3 border-slate-900 shadow-comicSm rounded-xl p-3.5 flex items-start justify-between gap-3 ${item.done ? 'opacity-70 bg-emerald-50' : ''}">
+
+<label class="flex items-start gap-3 cursor-pointer flex-1">
+
+<input
+
+type="checkbox"
+
+${item.done ? 'checked' : ''}
+
+onchange="toggleActionDone('${item.id}')"
+
+class="mt-1 w-5 h-5 accent-emerald-600 border-2 border-slate-900 rounded cursor-pointer flex-shrink-0"
+
+/>
+
+<div>
+
+<p class="text-sm font-extrabold leading-snug ${item.done ? 'line-through text-slate-500' : 'text-slate-900'}">
+
+${escapeHTML(item.text)}
+
+</p>
+
+<span class="inline-block mt-1.5 bg-yellow-300 border border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-md">
+
+<i class="fa-solid fa-user-shield mr-1"></i>${escapeHTML(item.owner)}
+
+</span>
+
+</div>
+
+</label>
+
+<button onclick="deleteActionItem('${item.id}')" title="Remover Missão" class="text-slate-400 hover:text-red-600 p-1 transition">
+
+<i class="fa-solid fa-trash-can"></i>
+
+</button>
+
+</div>
+
+`).join('');
+
+}
+
+
+
+function scrollToActionPlan() {
+
+document.getElementById('action-plan-section').scrollIntoView({ behavior: 'smooth' });
+
+}
+
+
+
+// =========================================================================
+
+// MODO SECRETO (OCULTAR/REVELAR PARA BRAINSTORMING)
+
+// =========================================================================
+
+function toggleSecretMode() {
+
+secretMode = !secretMode;
+
+const btn = document.getElementById('btn-secret-mode');
+
+const icon = document.getElementById('secret-icon');
+
+const label = document.getElementById('secret-label');
+
+
+
+if (secretMode) {
+
+btn.classList.remove('bg-yellow-300', 'hover:bg-yellow-200', 'text-slate-900');
+
+btn.classList.add('bg-red-600', 'hover:bg-red-500', 'text-white');
+
+icon.className = 'fa-solid fa-eye-slash';
+
+label.textContent = 'Modo Secreto: ON';
+
+showToast('Visão Raio-X bloqueada! Cards ocultos para brainstorming.');
+
+} else {
+
+btn.classList.add('bg-yellow-300', 'hover:bg-yellow-200', 'text-slate-900');
+
+btn.classList.remove('bg-red-600', 'hover:bg-red-500', 'text-white');
+
+icon.className = 'fa-solid fa-eye';
+
+label.textContent = 'Modo Secreto: OFF';
+
+showToast('SHAZAM! Todos os cards foram revelados!');
+
+}
+
+
+
+renderBoard();
+
+}
+
+
+
+// =========================================================================
+
+// TIMER DA SPRINT / RETROSPECTIVA
+
+// =========================================================================
+
+function updateTimerDisplay() {
+
+const mins = Math.floor(timerSeconds / 60);
+
+const secs = timerSeconds % 60;
+
+const display = document.getElementById('timer-display');
+
+display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+
+
+if (timerSeconds <= 30 && timerSeconds > 0) {
+
+display.classList.remove('text-yellow-300');
+
+display.classList.add('text-red-400', 'animate-pulse');
+
+} else {
+
+display.classList.add('text-yellow-300');
+
+display.classList.remove('text-red-400', 'animate-pulse');
+
+}
+
+}
+
+
+
+function toggleTimer() {
+
+const icon = document.getElementById('timer-icon');
+
+if (isTimerRunning) {
+
+clearInterval(timerInterval);
+
+isTimerRunning = false;
+
+icon.className = 'fa-solid fa-play text-xs';
+
+} else {
+
+if (timerSeconds <= 0) timerSeconds = 600;
+
+isTimerRunning = true;
+
+icon.className = 'fa-solid fa-pause text-xs';
+
+timerInterval = setInterval(() => {
+
+if (timerSeconds > 0) {
+
+timerSeconds--;
+
+updateTimerDisplay();
+
+} else {
+
+clearInterval(timerInterval);
+
+isTimerRunning = false;
+
+icon.className = 'fa-solid fa-play text-xs';
+
+showToast('⏰ TEMPO ESGOTADO! Hora de revelar e votar nos cards!');
+
+}
+
+}, 1000);
+
+}
+
+}
+
+
+
+function resetTimer(minutes) {
+
+clearInterval(timerInterval);
+
+isTimerRunning = false;
+
+document.getElementById('timer-icon').className = 'fa-solid fa-play text-xs';
+
+timerSeconds = minutes * 60;
+
+updateTimerDisplay();
+
+}
+
+
+
+// =========================================================================
+
+// EXPORTAÇÃO EM MARKDOWN & UTILITÁRIOS
+
+// =========================================================================
+
+function openExportModal() {
+
+const today = new Date().toLocaleDateString('pt-BR');
+
+let md = `# 🦸‍♂️ Retrospectiva Liga Ágil Scrum (${today})\n\n`;
+
+
+
+COLUMN_ORDER.forEach(colKey => {
+
+const meta = COLUMNS_META[colKey];
+
+const colCards = cards
+
+.filter(c => c.col === colKey)
+
+.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+
+
+
+md += `## ${meta.title}\n`;
+
+md += `> *${meta.question}*\n\n`;
+
+
+
+if (colCards.length === 0) {
+
+md += `- *(Nenhum item registrado)*\n`;
+
+} else {
+
+colCards.forEach(c => {
+
+const authorTag = c.author ? ` (${c.role} - ${c.author})` : ` (${c.role})`;
+
+md += `- **[⚡ ${c.votes || 0}]** ${c.text}${authorTag}\n`;
+
+});
+
+}
+
+md += `\n`;
+
+});
+
+
+
+md += `## ⚔️ Plano de Ação dos Heróis (Missões 2027)\n\n`;
+
+if (actionItems.length === 0) {
+
+md += `- *(Nenhuma missão registrada)*\n`;
+
+} else {
+
+actionItems.forEach(a => {
+
+const check = a.done ? 'x' : ' ';
+
+md += `- [${check}] ${a.text} — **Responsável:** ${a.owner}\n`;
+
+});
+
+}
+
+
+
+document.getElementById('export-textarea').value = md;
+
+document.getElementById('copy-feedback').classList.add('opacity-0');
+
+document.getElementById('export-modal').classList.remove('hidden');
+
+}
+
+
+
+function closeExportModal() {
+
+document.getElementById('export-modal').classList.add('hidden');
+
+}
+
+
+
+function copyExportText() {
+
+const textarea = document.getElementById('export-textarea');
+
+textarea.select();
+
+textarea.setSelectionRange(0, 99999);
+
+try {
+
+document.execCommand('copy');
+
+const feedback = document.getElementById('copy-feedback');
+
+feedback.classList.remove('opacity-0');
+
+showToast('Resumo da Retrospectiva copiado!');
+
+} catch (err) {
+
+console.error('Falha ao copiar:', err);
+
+}
+
+}
+
+
+
+function toggleUtilsMenu() {
+
+document.getElementById('utils-menu').classList.toggle('hidden');
+
+}
+
+
+
+// Fechar menu dropdown ao clicar fora
+
+document.addEventListener('click', (e) => {
+
+const menu = document.getElementById('utils-menu');
+
+if (!menu.classList.contains('hidden') && !e.target.closest('.relative')) {
+
+menu.classList.add('hidden');
+
+}
+
+});
+
+
+
+function loadDemoCards() {
+
+cards = [...DEMO_CARDS];
+
+actionItems = [...DEMO_ACTIONS];
+
+saveState();
+
+renderBoard();
+
+renderActionItems();
+
+showToast('Exemplos da Liga Ágil restaurados!');
+
+}
+
+
+
+function openClearConfirmModal() {
+
+document.getElementById('clear-modal').classList.remove('hidden');
+
+}
+
+
+
+function closeClearConfirmModal() {
+
+document.getElementById('clear-modal').classList.add('hidden');
+
+}
+
+
+
+function clearAllBoard() {
+
+cards = [];
+
+actionItems = [];
+
+saveState();
+
+renderBoard();
+
+renderActionItems();
+
+closeClearConfirmModal();
+
+showToast('Quadro limpo! Pronto para uma nova retrospectiva.');
+
+}
+
+
+
+// Toast notification
+
+let toastTimeout = null;
+
+function showToast(msg) {
+
+const toast = document.getElementById('toast');
+
+document.getElementById('toast-message').textContent = msg;
+
+toast.classList.remove('translate-y-20', 'opacity-0');
+
+clearTimeout(toastTimeout);
+
+toastTimeout = setTimeout(() => {
+
+toast.classList.add('translate-y-20', 'opacity-0');
+
+}, 2800);
+
+}
+
+
+
+// Iniciar ao carregar página
+
+window.addEventListener('DOMContentLoaded', init);
+
+</script>
+
+</body>
+
+</html>
